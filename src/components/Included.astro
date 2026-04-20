@@ -1,0 +1,156 @@
+---
+const included = [
+  'Проживание в гостевом доме в горах (4 ночи, 2-местные комнаты)',
+  '1 ночь в Ереване в уютной гостинице рядом с Каскадом',
+  'Завтраки и 5 ужинов — армянская кухня, домашний формат',
+  'Все трансферы: аэропорт, переезды между местами',
+  'Вокальные практики с Марией — 5 сессий',
+  'Йога и телесные практики по утрам',
+  'Запись голоса на природе — ваша личная аудио-открытка',
+  'Экскурсии: монастырь Гегард, Дилижанский нацпарк, Каскад',
+  'Концерт армянской музыки с дудуком',
+  'Страховка путешественника',
+];
+
+const notIncluded = [
+  'Перелёт до Еревана и обратно',
+  'Обеды (предложим места, где вкусно)',
+  'Личные расходы и сувениры',
+  'Дополнительные экскурсии вне программы',
+];
+---
+<section class="included" id="included">
+  <div class="container-x">
+    <div class="included__head reveal">
+      <div class="sec-tag">Что входит</div>
+      <h2 class="included__title serif">
+        Мы продумали <em>всё,</em><br/>
+        кроме перелёта
+      </h2>
+      <p class="included__lead lowercase-block">
+        Вы летите налегке, остальное — на нас. Размещение, еда, трансферы,
+        практики, запись вашего голоса. Нужно только добраться до Еревана.
+      </p>
+    </div>
+
+    <div class="included__grid">
+      <div class="col reveal-left">
+        <div class="col__head">
+          <span class="col__sign">(+)</span>
+          <h3 class="col__title">Включено в путешествие</h3>
+        </div>
+        <ul class="col__list lowercase-block">
+          {included.map((item) => (
+            <li>
+              <span class="col__item-sign">(+)</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="col col--minus reveal-right">
+        <div class="col__head">
+          <span class="col__sign col__sign--minus">(−)</span>
+          <h3 class="col__title">Не входит</h3>
+        </div>
+        <ul class="col__list lowercase-block">
+          {notIncluded.map((item) => (
+            <li>
+              <span class="col__item-sign col__item-sign--minus">(−)</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .included {
+    padding: 120px 0;
+    background: var(--color-bg-soft);
+  }
+  .included__head {
+    max-width: 720px;
+    margin-bottom: 60px;
+  }
+  .included__title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4.8vw, 58px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--color-text);
+    margin: 0 0 20px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .included__title em {
+    font-style: italic;
+    color: var(--color-accent);
+  }
+  .included__lead {
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  .included__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 50px;
+    align-items: start;
+  }
+
+  .col { display: flex; flex-direction: column; gap: 24px; }
+  .col__head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border-2);
+  }
+  .col__sign {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px;
+    color: var(--color-accent);
+    line-height: 1;
+    font-weight: 400;
+  }
+  .col__sign--minus { color: var(--color-muted-2); }
+  .col__title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--color-text);
+    margin: 0;
+    text-transform: uppercase;
+  }
+  .col--minus .col__title { color: var(--color-muted); }
+
+  .col__list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .col__list li {
+    display: flex;
+    gap: 12px;
+    font-size: 14.5px;
+    color: var(--color-text-2);
+    line-height: 1.6;
+    padding: 4px 0;
+  }
+  .col--minus .col__list li { color: var(--color-muted); }
+  .col__item-sign {
+    color: var(--color-accent);
+    flex-shrink: 0;
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .col__item-sign--minus { color: var(--color-muted-2); }
+
+  @media (max-width: 800px) {
+    .included { padding: 80px 0; }
+    .included__grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+</style>

@@ -1,0 +1,182 @@
+---
+const days = [
+  {
+    day: 'День 01',
+    title: 'Прибытие и первый вечер',
+    points: [
+      'Встреча в аэропорту Звартноц, трансфер в гостевой дом в горах',
+      'Размещение, ужин с видом на долину',
+      'Знакомство группы — без «расскажите о себе», а через чай и истории',
+      'Первая мягкая практика голоса: дыхание, вслушивание',
+    ],
+  },
+  {
+    day: 'День 02',
+    title: 'Голос просыпается',
+    points: [
+      'Утро — йога и мягкая вокальная разминка на свежем воздухе',
+      'Прогулка к древнему монастырю Гегард',
+      'Обед в армянской семье: хоровац и домашний лаваш',
+      'Вечерний круг: звучим вместе, без ожиданий',
+    ],
+  },
+  {
+    day: 'День 03',
+    title: 'День в горах',
+    points: [
+      'Треккинг по Дилижанскому нацпарку (лёгкий уровень)',
+      'Пикник у горного озера — тишина и звук',
+      'Индивидуальная работа: кто хочет — практика с Машей',
+      'Свободный вечер, баня',
+    ],
+  },
+  {
+    day: 'День 04',
+    title: 'Творческий день',
+    points: [
+      'Запись голоса на природе — каждая участница получит свою запись',
+      'Знакомство с армянской мелодикой: дудук и живой концерт',
+      'Ужин-концерт в Ереване: делимся тем, что услышали в себе',
+    ],
+  },
+  {
+    day: 'День 05',
+    title: 'Город и возвращение',
+    points: [
+      'Прогулка по Еревану: Каскад, кофейни, армянские мастера',
+      'Поздний обед-завершение, круг благодарности',
+      'Трансфер в аэропорт, рейс домой',
+    ],
+  },
+];
+---
+<section class="program" id="program">
+  <div class="container-x">
+    <div class="program__head reveal">
+      <div class="sec-tag">Программа</div>
+      <h2 class="program__title">
+        <span>Пять дней,</span>
+        <span class="serif program__title-em">в которых важно каждое утро</span>
+      </h2>
+      <p class="program__lead lowercase-block">
+        Мы не гонимся за количеством мест. Важнее — пространство, где успевает
+        проявиться тишина. Между встречами с голосом — горы, еда, люди, паузы.
+      </p>
+    </div>
+
+    <div class="days">
+      {days.map((d, i) => (
+        <article class="day reveal" style={`transition-delay: ${i * 0.05}s`}>
+          <div class="day__side">
+            <span class="day__num">{d.day}</span>
+            <h3 class="day__title serif">{d.title}</h3>
+          </div>
+          <ul class="day__list lowercase-block">
+            {d.points.map((p) => (
+              <li><span class="day__plus">(+)</span>{p}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .program {
+    padding: 120px 0;
+    background: var(--color-bg-soft);
+  }
+
+  .program__head {
+    max-width: 820px;
+    margin-bottom: 70px;
+  }
+  .program__title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    margin: 0 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .program__title-em {
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--color-accent);
+    letter-spacing: 0;
+    margin-left: clamp(20px, 5vw, 80px);
+  }
+  .program__lead {
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.75;
+    max-width: 580px;
+  }
+
+  .days {
+    display: flex;
+    flex-direction: column;
+  }
+  .day {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 60px;
+    padding: 36px 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .day:last-child { border-bottom: 1px solid var(--color-border); }
+
+  .day__side { display: flex; flex-direction: column; gap: 8px; }
+  .day__num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--color-accent);
+  }
+  .day__title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(22px, 2.4vw, 32px);
+    color: var(--color-text);
+    margin: 0;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.15;
+  }
+
+  .day__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .day__list li {
+    display: flex;
+    gap: 14px;
+    font-size: 15px;
+    color: var(--color-text-2);
+    line-height: 1.65;
+    padding: 4px 0;
+  }
+  .day__plus {
+    color: var(--color-accent);
+    font-weight: 500;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+
+  @media (max-width: 800px) {
+    .program { padding: 80px 0; }
+    .day { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+  }
+</style>

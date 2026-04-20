@@ -1,0 +1,193 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<section class="hero">
+  <img src={`${base}/img/armenia/hero-mountains.jpg`} alt="Горы Армении" class="hero__bg" />
+  <div class="hero__overlay"></div>
+
+  <div class="hero__content">
+    <div class="container-x">
+      <div class="hero__meta reveal">
+        <span>Авторский тур</span>
+        <span class="hero__meta-dot"></span>
+        <span>Школа вокала Manifik</span>
+      </div>
+
+      <h1 class="hero__title reveal">
+        <span class="hero__title-line">ПОРА</span>
+        <span class="hero__title-line hero__title-line--italic serif">вернуться</span>
+        <span class="hero__title-line">К СЕБЕ</span>
+      </h1>
+
+      <p class="hero__lead reveal">
+        Армения. Горы. Голос. Пять дней, в которых можно не стараться,<br/>
+        не соответствовать — а просто быть.
+      </p>
+
+      <div class="hero__facts reveal">
+        <div class="fact">
+          <span class="fact__l">Когда</span>
+          <span class="fact__v">12–18 июля</span>
+        </div>
+        <div class="fact fact--sep">
+          <span class="fact__l">Группа</span>
+          <span class="fact__v">10–12 девушек</span>
+        </div>
+        <div class="fact fact--sep">
+          <span class="fact__l">От</span>
+          <span class="fact__v">180 000 ₽</span>
+        </div>
+      </div>
+
+      <div class="hero__actions reveal">
+        <a href="#book" class="btn btn--filled">
+          <span class="btn__plus">(+)</span>
+          Забронировать место
+        </a>
+        <a href="#about" class="hero__scroll">
+          О путешествии
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 120px 0 60px;
+    overflow: hidden;
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+  }
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.2) 40%, rgba(0,0,0,0.75) 100%);
+    z-index: 1;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    color: #fff;
+  }
+
+  .hero__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 28px;
+  }
+  .hero__meta-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .hero__title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(48px, 9vw, 150px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 0 0 28px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .hero__title-line--italic {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    color: var(--color-accent-soft);
+    margin-left: clamp(30px, 8vw, 140px);
+  }
+
+  .hero__lead {
+    font-size: clamp(14px, 1.3vw, 17px);
+    line-height: 1.6;
+    color: rgba(255,255,255,0.9);
+    max-width: 560px;
+    margin: 0 0 40px;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-weight: 300;
+  }
+
+  .hero__facts {
+    display: flex;
+    gap: 40px;
+    padding: 22px 0;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    margin-bottom: 36px;
+    max-width: 680px;
+    flex-wrap: wrap;
+  }
+  .fact { display: flex; flex-direction: column; gap: 4px; }
+  .fact--sep { position: relative; }
+  .fact__l {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: rgba(255,255,255,0.65);
+  }
+  .fact__v {
+    font-size: 18px;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero__actions .btn--filled {
+    background: #fff;
+    color: var(--color-text);
+    border-color: #fff;
+  }
+  .hero__actions .btn--filled:hover {
+    background: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent);
+  }
+  .hero__scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .hero__scroll:hover { color: #fff; }
+
+  @media (max-width: 700px) {
+    .hero { padding: 100px 0 40px; }
+    .hero__facts { gap: 24px; }
+    .fact__v { font-size: 15px; }
+  }
+</style>

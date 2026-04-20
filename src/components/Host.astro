@@ -1,0 +1,161 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<section class="host" id="host">
+  <div class="container-x">
+    <div class="host__grid">
+      <div class="host__photo reveal-left">
+        <img src={`${base}/img/founder.webp`} alt="Мария, Manifik" loading="lazy" />
+        <div class="host__photo-badge serif">Мария</div>
+      </div>
+
+      <div class="host__text reveal-right">
+        <div class="sec-tag">Кто ведёт</div>
+        <h2 class="host__title serif">
+          <em>Мария,</em><br/>
+          основательница Manifik
+        </h2>
+
+        <div class="host__quote lowercase-block">
+          <p>
+            Автор и композитор, педагог по вокалу, человек, который давно
+            работает не только с голосом, но и с тем, как мы живём.
+          </p>
+          <p>
+            «Школа вокала Manifik — это пространство, где можно возвращаться
+            к себе через звук. Тур в Армению — продолжение того, что мы делаем
+            на каждом занятии. Только здесь есть горы, тишина и пять дней,
+            чтобы услышать глубже.»
+          </p>
+        </div>
+
+        <div class="host__facts">
+          <div class="hfact">
+            <span class="hfact__n">8</span>
+            <span class="hfact__l lowercase-block">лет вокальной практики</span>
+          </div>
+          <div class="hfact">
+            <span class="hfact__n">100+</span>
+            <span class="hfact__l lowercase-block">учениц в год</span>
+          </div>
+          <div class="hfact">
+            <span class="hfact__n">♪</span>
+            <span class="hfact__l lowercase-block">композитор, автор</span>
+          </div>
+        </div>
+
+        <a href="https://manifik-school.ru" target="_blank" rel="noopener" class="host__link">
+          Школа Manifik
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M7 17L17 7M8 7h9v9"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .host {
+    padding: 120px 0;
+    background: var(--color-bg);
+  }
+  .host__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .host__photo {
+    position: relative;
+    aspect-ratio: 4/5;
+  }
+  .host__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+  .host__photo-badge {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    padding: 14px 24px;
+    background: var(--color-accent);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .host__title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--color-text);
+    margin: 0 0 32px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .host__title em {
+    font-style: italic;
+    color: var(--color-accent);
+  }
+
+  .host__quote p {
+    font-size: 16px;
+    color: var(--color-text-2);
+    line-height: 1.75;
+    margin: 0 0 14px;
+    max-width: 560px;
+  }
+
+  .host__facts {
+    display: flex;
+    gap: 40px;
+    padding: 28px 0;
+    margin: 32px 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    flex-wrap: wrap;
+  }
+  .hfact { display: flex; flex-direction: column; gap: 4px; }
+  .hfact__n {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-accent);
+  }
+  .hfact__l {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--color-muted);
+    max-width: 120px;
+  }
+
+  .host__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: gap 0.3s;
+    padding-bottom: 4px;
+    border-bottom: 1px solid currentColor;
+  }
+  .host__link:hover { gap: 16px; }
+
+  @media (max-width: 900px) {
+    .host { padding: 80px 0; }
+    .host__grid { grid-template-columns: 1fr; gap: 50px; }
+    .host__photo { max-width: 400px; margin: 0 auto; }
+    .host__photo-badge { left: 0; bottom: 0; }
+  }
+</style>

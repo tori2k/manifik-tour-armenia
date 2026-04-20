@@ -1,0 +1,221 @@
+---
+const tg = 'https://t.me/manifik_vocal';
+
+const tiers = [
+  {
+    label: 'Ранняя цена',
+    hint: 'до 15 мая',
+    price: '180 000 ₽',
+    note: 'Двухместное размещение',
+    featured: true,
+  },
+  {
+    label: 'Стандарт',
+    hint: 'после 15 мая',
+    price: '210 000 ₽',
+    note: 'Двухместное размещение',
+  },
+  {
+    label: 'Одноместный',
+    hint: 'по запросу',
+    price: '+40 000 ₽',
+    note: 'К любому тарифу',
+  },
+];
+---
+<section class="price" id="price">
+  <div class="container-x">
+    <div class="price__head reveal">
+      <div class="sec-tag">Стоимость</div>
+      <h2 class="price__title serif">
+        Честная цена, <em>без звёздочек</em>
+      </h2>
+      <p class="price__lead lowercase-block">
+        Предоплата — 50 000 ₽ для брони места. Остальное — за 30 дней до вылета.
+        Можем обсудить рассрочку без процентов.
+      </p>
+    </div>
+
+    <div class="price__grid">
+      {tiers.map((t, i) => (
+        <article class:list={['ptier', t.featured && 'ptier--featured', 'reveal']} style={`transition-delay: ${i * 0.08}s`}>
+          <div class="ptier__head">
+            <span class="ptier__label">{t.label}</span>
+            <span class="ptier__hint">{t.hint}</span>
+          </div>
+          <div class="ptier__price">{t.price}</div>
+          <div class="ptier__note lowercase-block">{t.note}</div>
+        </article>
+      ))}
+    </div>
+
+    <div class="price__book reveal" id="book">
+      <div class="price__book-text">
+        <h3 class="price__book-title serif">
+          Если почувствовала <em>отклик —</em><br/>
+          значит, тебе туда
+        </h3>
+        <p class="lowercase-block">
+          Нет кнопки «купить». Есть короткий разговор с Марией,
+          чтобы почувствовать — твоё ли это. Напишите в Telegram,
+          отвечает лично она.
+        </p>
+      </div>
+      <a href={tg} target="_blank" rel="noopener" class="btn btn--accent price__cta">
+        <span class="btn__plus">(+)</span>
+        Написать Марии в Telegram
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .price {
+    padding: 120px 0;
+    background: var(--color-bg);
+  }
+  .price__head {
+    max-width: 720px;
+    margin-bottom: 50px;
+  }
+  .price__title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4.8vw, 58px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0 0 20px;
+    color: var(--color-text);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .price__title em {
+    font-style: italic;
+    color: var(--color-accent);
+  }
+  .price__lead {
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  .price__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 80px;
+  }
+  .ptier {
+    padding: 32px 28px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    transition: all 0.3s;
+  }
+  .ptier--featured {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #fff;
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+
+  .ptier__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .ptier--featured .ptier__head {
+    border-color: rgba(255,255,255,0.15);
+  }
+  .ptier__label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+  }
+  .ptier--featured .ptier__label { color: var(--color-accent-soft); }
+  .ptier__hint {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--color-muted);
+    text-transform: none;
+  }
+  .ptier--featured .ptier__hint { color: rgba(255,255,255,0.55); }
+
+  .ptier__price {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .ptier__note {
+    font-size: 13px;
+    color: var(--color-muted);
+    line-height: 1.5;
+  }
+  .ptier--featured .ptier__note { color: rgba(255,255,255,0.7); }
+
+  /* BOOK BLOCK */
+  .price__book {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: center;
+    padding: 60px;
+    background: linear-gradient(135deg, var(--color-bg-soft) 0%, #efe9dc 100%);
+    border: 1px solid var(--color-border);
+    position: relative;
+    overflow: hidden;
+  }
+  .price__book::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(194,97,65,0.22), transparent 70%);
+    filter: blur(20px);
+  }
+  .price__book > * { position: relative; z-index: 1; }
+
+  .price__book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3.2vw, 40px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--color-text);
+    margin: 0 0 16px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .price__book-title em {
+    font-style: italic;
+    color: var(--color-accent);
+  }
+  .price__book-text p {
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.7;
+    margin: 0;
+    max-width: 440px;
+  }
+  .price__cta {
+    font-size: 13px;
+    padding: 18px 32px;
+    justify-self: end;
+  }
+
+  @media (max-width: 900px) {
+    .price { padding: 80px 0; }
+    .price__grid { grid-template-columns: 1fr; }
+    .ptier--featured { transform: none; }
+    .price__book { grid-template-columns: 1fr; gap: 32px; padding: 40px 28px; }
+    .price__cta { justify-self: start; }
+  }
+</style>

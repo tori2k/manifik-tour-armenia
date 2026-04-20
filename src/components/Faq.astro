@@ -1,0 +1,126 @@
+---
+const items = [
+  {
+    q: 'Нужно ли уметь петь, чтобы ехать?',
+    a: 'Нет. Это не вокальный интенсив и не мастер-класс. Это пространство, где голос — способ услышать себя. Если умеешь или только учишься — оба варианта ок.',
+  },
+  {
+    q: 'Это только для девушек?',
+    a: 'В эту поездку — да. Мы формируем женский круг, в котором безопаснее проявляться и звучать. Возможно, позже сделаем микс-группы.',
+  },
+  {
+    q: 'Какой уровень физической подготовки нужен?',
+    a: 'Базовый. Будет один лёгкий треккинг по Дилижанскому нацпарку. Если ходите — справитесь. Гор повышенной сложности в программе нет.',
+  },
+  {
+    q: 'Нужна ли виза?',
+    a: 'Для граждан РФ — нет. По внутреннему паспорту до 90 дней. Заграничный желателен, но не обязателен.',
+  },
+  {
+    q: 'Что с едой, если у меня особый режим?',
+    a: 'Всё обсуждаем заранее. Вегетарианство, аллергии, посты — армянская кухня к этому дружелюбна.',
+  },
+  {
+    q: 'Можно ли приехать с подругой?',
+    a: 'Можно. В двухместном размещении мы с радостью поселим вас вместе.',
+  },
+  {
+    q: 'Как с возвратом, если не смогу поехать?',
+    a: 'Предоплата 50 000 ₽ — невозвратная. Остальная сумма возвращается, если отказ не позднее 30 дней до вылета. Условия обсуждаем в договоре.',
+  },
+  {
+    q: 'Это безопасно для эмоций?',
+    a: 'В группе работает психолог-арт-терапевт из команды Manifik. Если что-то всколыхнёт — рядом есть человек, который знает, что с этим делать.',
+  },
+];
+---
+<section class="faq" id="faq">
+  <div class="container-x">
+    <div class="faq__head reveal">
+      <div class="sec-tag">Вопросы</div>
+      <h2 class="faq__title serif">
+        <em>Частые</em> вопросы
+      </h2>
+    </div>
+
+    <div class="faq__list">
+      {items.map((i, idx) => (
+        <details class="faq__item reveal" style={`transition-delay: ${idx * 0.04}s`}>
+          <summary class="faq__q">
+            <span class="faq__q-text">{i.q}</span>
+            <span class="faq__q-sign" aria-hidden="true">(+)</span>
+          </summary>
+          <div class="faq__a lowercase-block">{i.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    padding: 120px 0;
+    background: var(--color-bg-soft);
+  }
+  .faq__head { margin-bottom: 50px; max-width: 640px; }
+  .faq__title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4.8vw, 58px);
+    font-weight: 400;
+    color: var(--color-text);
+    margin: 0;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .faq__title em { font-style: italic; color: var(--color-accent); }
+
+  .faq__list {
+    max-width: 820px;
+    margin: 0 auto;
+    border-top: 1px solid var(--color-border-2);
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--color-border-2);
+  }
+  .faq__item[open] .faq__q-sign { transform: rotate(45deg); }
+
+  .faq__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.2s;
+  }
+  .faq__q::-webkit-details-marker { display: none; }
+  .faq__q:hover { color: var(--color-accent); }
+  .faq__q-text {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--color-text);
+    text-transform: none;
+  }
+  .faq__q-sign {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    color: var(--color-accent);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .faq__item[open] .faq__q-text { color: var(--color-accent); }
+
+  .faq__a {
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.7;
+    padding: 0 0 24px;
+    max-width: 720px;
+  }
+
+  @media (max-width: 700px) {
+    .faq { padding: 80px 0; }
+  }
+</style>

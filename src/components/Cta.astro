@@ -1,0 +1,86 @@
+---
+const tg = 'https://t.me/manifik_vocal';
+---
+<section class="cta">
+  <div class="container-x">
+    <div class="cta__inner reveal">
+      <div class="cta__tag">Telegram Марии</div>
+      <h2 class="cta__title serif">
+        Не спешите с решением.<br/>
+        <em>Напишите и почувствуйте</em>
+      </h2>
+      <p class="cta__lead lowercase-block">
+        Мария ответит лично. Расскажет детали, поможет понять, подходит ли это
+        путешествие именно вам. Никаких менеджеров и скриптов.
+      </p>
+      <a href={tg} target="_blank" rel="noopener" class="btn btn--filled cta__btn">
+        <span class="btn__plus">(+)</span>
+        Написать в Telegram
+      </a>
+      <div class="cta__note lowercase-block">
+        или по почте · <a href="mailto:hello@manifik-school.ru">hello@manifik-school.ru</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding: 100px 0 120px;
+    background: var(--color-bg);
+  }
+  .cta__inner {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .cta__tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--color-accent);
+    margin-bottom: 20px;
+  }
+  .cta__title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5.5vw, 64px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--color-text);
+    margin: 0 0 20px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .cta__title em {
+    font-style: italic;
+    color: var(--color-accent);
+  }
+  .cta__lead {
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 36px;
+  }
+  .cta__btn {
+    font-size: 13px;
+    padding: 18px 36px;
+    background: var(--color-text);
+    color: #fff;
+    border-color: var(--color-text);
+  }
+  .cta__btn:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .cta__note {
+    margin-top: 22px;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .cta__note a {
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+  }
+</style>
